@@ -8,6 +8,8 @@
 class UProceduralMeshComponent;
 class UMaterialInterface;
 class ACameraActor;
+class UInstancedStaticMeshComponent;
+class UStaticMesh;
 
 UCLASS()
 class ASitecastMode : public AGameModeBase
@@ -46,6 +48,9 @@ struct FScSection
     bool bDirty = false;
 };
 
+struct FScCrane { FVector Base; double H = 4000, Jib = 4500, Yaw0 = 0, HookZ = 2000, Phase = 0; };
+struct FScWorker { FVector A, B; double Phase = 0, Speed = 0; int32 Look = 0; };
+
 UCLASS()
 class ASitecastScene : public AActor
 {
@@ -65,6 +70,12 @@ private:
     UPROPERTY() TObjectPtr<UMaterialInterface> Matte;
     UPROPERTY() TObjectPtr<UMaterialInterface> Metal;
     UPROPERTY() TObjectPtr<ACameraActor> Camera;
+    // site environment (presentation): engine basic shapes, one instanced component per shape, colour per instance
+    UPROPERTY() TArray<TObjectPtr<UStaticMesh>> Shapes;            // cube, cylinder, sphere, cone
+    UPROPERTY() TObjectPtr<UMaterialInterface> SiteMat;
+    UPROPERTY() TObjectPtr<UMaterialInterface> CloudMat;
+    UPROPERTY() TArray<TObjectPtr<UInstancedStaticMeshComponent>> SiteStatic;
+    UPROPERTY() TArray<TObjectPtr<UInstancedStaticMeshComponent>> SiteDyn;
 
     TArray<FScElement> Elements;
     TArray<FScActivity> Acts;
@@ -107,4 +118,22 @@ private:
     void FrameBox(const FBox& Box, bool bKeepAngles = true);
     void Home();
     static int32 DayOf(const FString& Iso);
+
+    // site environment
+    bool bSite = true;
+    double SiteTime = 0, LastPlan = -10, SiteGrade = 0;
+    uint32 PlanKey = 0;
+    FBox2D SitePad = FBox2D(ForceInit);
+    TArray<FBox> AreaBoxes;
+    TArray<FScCrane> Cranes;
+    TArray<FScWorker> Workers;
+    TArray<FVector> TruckPath;
+    TArray<double> TruckCum;
+    double MainRoadX = 0;
+    int32 DynCount[4] = { -1, -1, -1, -1 };
+    void MakeSiteComponents();
+    void BuildSite();
+    void PlanSite();
+    void TickSite(float Dt);
+    void ShowSite(bool bOn);
 };

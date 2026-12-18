@@ -33,6 +33,7 @@ On the sample plant exported *without* any links, the suggestions are right for 
 | **Revisions** | Rev A vs rev B of the model: added, removed and changed elements, by element id plus a geometry fingerprint. |
 | **Schedule health** | DCMA-style checks on the remaining work (logic, leads, lags, relationship types, hard constraints, float, durations, open ends, critical path). Click a failed check to see the offending activities. |
 | **Inspector** | Click any element: its properties, the activity that builds it, baseline vs current dates, float, predecessors and successors. |
+| **Site surroundings** | A switch adds the construction site around the model: tower cranes and crews that move to wherever work is active on the chosen date, trucks on the site roads, traffic, cabins, laydown, fence, trees, a town and a power line. Off gives the clean engineering view. |
 | **Search** | `Ctrl K` finds activities and elements by code, name, material or area. |
 
 ## Sample project
@@ -50,6 +51,9 @@ On the sample plant exported *without* any links, the suggestions are right for 
 The story in the data: the boiler pressure parts arrive four weeks late, which looks alarming, but the boiler chain still carries 93 working days of float. The slip that matters comes from the steel crew. Tipping hall piling and flue gas steel ran late, and that crew's sequence (FGT → turbine hall → condenser → pipe rack → cabling → commissioning) is the critical path to commercial operation.
 
 ## Screenshots
+
+![Site surroundings](Docs/shots/12-site-surroundings.png)
+
 
 | | |
 |---|---|
@@ -107,7 +111,7 @@ Pixel Streaming uses Epic's [PixelStreamingInfrastructure](https://github.com/Ep
 
 ## Honest limits
 
-- The plant is synthetic and simplified (boxes, members and cylinders, no real equipment models).
+- The plant is synthetic and simplified (boxes, members and cylinders, no real equipment models). The site surroundings are stylised, built from the engine's basic shapes; photoreal assets or real map terrain would need Fab/Megascans or Cesium.
 - One viewer per PC. Remote access, logins and multiple users are not built; the stream is local only.
 - Progress is taken from the schedule. There is no link to site photos, drones or quantities yet.
 - Linking works per group (area, level, type). Splitting one group across two activities, for example half a floor's beams, is not supported yet.

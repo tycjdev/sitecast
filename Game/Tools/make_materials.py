@@ -36,3 +36,25 @@ def make(name, metallic, rough, spec):
 
 make('M_Matte', 0.0, 0.78, 0.45)
 make('M_Metal', 0.3, 0.45, 0.5)
+
+
+def make_site():
+    """Opaque material for the site environment: base colour from per-instance custom data 0..2 (linear RGB)."""
+    name = 'M_Site'
+    path = f'/Game/Sitecast/{name}'
+    if lib.does_asset_exist(path):
+        lib.delete_asset(path)
+    m = tools.create_asset(name, '/Game/Sitecast', unreal.Material, unreal.MaterialFactoryNew())
+    m.set_editor_property('used_with_instanced_static_meshes', True)
+    cd = mel.create_material_expression(m, unreal.MaterialExpressionPerInstanceCustomData3Vector, -500, 0)
+    cd.set_editor_property('data_index', 0)
+    unreal.log(f'site colour connected: {mel.connect_material_property(cd, "", unreal.MaterialProperty.MP_BASE_COLOR)}')
+    for prop, val, y in ((unreal.MaterialProperty.MP_ROUGHNESS, 0.82, 300), (unreal.MaterialProperty.MP_SPECULAR, 0.35, 400)):
+        c = mel.create_material_expression(m, unreal.MaterialExpressionConstant, -350, y)
+        c.set_editor_property('r', val)
+        mel.connect_material_property(c, '', prop)
+    mel.recompile_material(m)
+    lib.save_asset(path)
+    unreal.log(f'made {path}')
+
+make_site()

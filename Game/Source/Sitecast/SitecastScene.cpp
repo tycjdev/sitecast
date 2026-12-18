@@ -12,6 +12,7 @@
 #include "Engine/ExponentialHeightFog.h"
 #include "Engine/PostProcessVolume.h"
 #include "Engine/SkyLight.h"
+#include "Engine/StaticMesh.h"
 #include "Engine/World.h"
 #include "GameFramework/PlayerController.h"
 #include "HAL/PlatformTime.h"
@@ -82,6 +83,15 @@ ASitecastScene::ASitecastScene()
     static ConstructorHelpers::FObjectFinder<UMaterialInterface> MetalFinder(TEXT("/Game/Sitecast/M_Metal.M_Metal"));
     Matte = MatteFinder.Object;
     Metal = MetalFinder.Object;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> CubeF(TEXT("/Engine/BasicShapes/Cube.Cube"));
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> CylF(TEXT("/Engine/BasicShapes/Cylinder.Cylinder"));
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> SphF(TEXT("/Engine/BasicShapes/Sphere.Sphere"));
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> ConeF(TEXT("/Engine/BasicShapes/Cone.Cone"));
+    static ConstructorHelpers::FObjectFinder<UMaterialInterface> SiteF(TEXT("/Game/Sitecast/M_Site.M_Site"));
+    static ConstructorHelpers::FObjectFinder<UMaterialInterface> CloudF(TEXT("/Engine/EngineSky/VolumetricClouds/m_SimpleVolumetricCloud_Inst.m_SimpleVolumetricCloud_Inst"));
+    Shapes = { CubeF.Object, CylF.Object, SphF.Object, ConeF.Object };
+    SiteMat = SiteF.Object;
+    CloudMat = CloudF.Object;
     DiscColours = {
         FLinearColor(0.55f, 0.50f, 0.85f), // Architectural
         FLinearColor(0.62f, 0.62f, 0.60f), // Civil
@@ -99,6 +109,7 @@ void ASitecastScene::BeginPlay()
     FString Root;
     if (FParse::Value(FCommandLine::Get(), TEXT("SitecastProjects="), Root)) ProjectsRoot = Root;
     BuildEnvironment();
+    MakeSiteComponents();
     BuildBridge();
 
     Camera = GetWorld()->SpawnActor<ACameraActor>();
@@ -135,6 +146,8 @@ void ASitecastScene::LoadProject(const FString& Id)
     if (bOk)
     {
         BuildMesh();
+        BuildSite();
+        PlanKey = 0; LastPlan = -10;
         Home();
         Pivot = PivotGoal; Yaw = YawGoal; Pitch = PitchGoal; Dist = DistGoal;
         bRecolour = true;
@@ -269,7 +282,7 @@ void ASitecastScene::BuildMesh()
     const FVector E = Bounds.GetExtent();
     // grade: zero when the model spans it (piles and basements go below), else the model's base
     const double Grade = (Bounds.Min.Z < 0 && Bounds.Max.Z > 0) ? 0.0 : Bounds.Min.Z;
-    Quad(FBox2D(FVector2D(C.X - 400000, C.Y - 400000), FVector2D(C.X + 400000, C.Y + 400000)), Grade - 40, FLinearColor(0.34f, 0.38f, 0.33f));
+    Quad(FBox2D(FVector2D(C.X - 400000, C.Y - 400000), FVector2D(C.X + 400000, C.Y + 400000)), Grade - 40, FLinearColor(0.33f, 0.40f, 0.26f));
     Quad(FBox2D(FVector2D(C.X - E.X - 1500, C.Y - E.Y * 0.62f - 1500), FVector2D(C.X + E.X + 1500, C.Y + E.Y * 0.62f + 1500)), Grade - 25, FLinearColor(0.47f, 0.47f, 0.46f));
     Ground->CreateMeshSection(0, GP, GI, GN, TArray<FVector2D>(), GC, TArray<FProcMeshTangent>(), false);
     if (Matte) Ground->SetMaterial(0, Matte);
@@ -307,6 +320,15 @@ void ASitecastScene::BuildEnvironment()
     SL->SetupAttachment(GetRootComponent());
     SL->RegisterComponent();
     AddInstanceComponent(SL);
+
+    if (CloudMat)
+    {
+        UVolumetricCloudComponent* VC = NewObject<UVolumetricCloudComponent>(this, TEXT("Clouds"));
+        VC->SetMaterial(CloudMat);
+        VC->SetupAttachment(GetRootComponent());
+        VC->RegisterComponent();
+        AddInstanceComponent(VC);
+    }
 
     UExponentialHeightFogComponent* F = NewObject<UExponentialHeightFogComponent>(this, TEXT("Fog"));
     F->FogDensity = 0.0012f;
@@ -382,6 +404,10 @@ void ASitecastScene::OnUI(const FString& Descriptor)
     {
         Mode = O->GetStringField(TEXT("m"));
         bRecolour = true;
+    }
+    else if (T == TEXT("site"))
+    {
+        ShowSite(O->GetBoolField(TEXT("on")));
     }
     else if (T == TEXT("ghost"))
     {
@@ -692,6 +718,7 @@ void ASitecastScene::Tick(float DeltaSeconds)
     HandleInput(DeltaSeconds);
     UpdateCamera(DeltaSeconds);
     if (bRecolour && FPlatformTime::Seconds() - LastRecolour > 0.04) Recolour();
+    TickSite(DeltaSeconds);
     FpsAvg = FMath::Lerp(FpsAvg, 1.0 / FMath::Max(DeltaSeconds, 0.001f), 0.05);
     StatTimer += DeltaSeconds;
     if (StatTimer > 1.0)

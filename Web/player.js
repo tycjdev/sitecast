@@ -24,7 +24,7 @@ const AREA_COL = ['#38bdf8', '#a78bfa', '#f472b6', '#f59e0b', '#22c55e', '#2dd4b
 // ---------------------------------------------------------------- state
 const S = {
   day: 0, dataDay: 0, start: 0, end: 0,
-  mode: 'status', ghost: true, playing: false, speed: 7,
+  mode: 'status', ghost: true, site: true, playing: false, speed: 7,
   hiddenAreas: new Set(), hiddenDiscs: new Set(),
   sel: null,            // {kind:'element'|'activity', i}
   zoom: 'quarter', scrollY: 0, viewStart: 0, collapsed: new Set(),
@@ -61,6 +61,7 @@ function offline() { $('#nostream').hidden = false; $('#fps').textContent = 'off
 function pushAll() {
   send({ t: 'mode', m: S.mode });
   send({ t: 'ghost', on: S.ghost });
+  send({ t: 'site', on: S.site });
   send({ t: 'date', d: isoOf(S.day) });
   sendFilter();
 }
@@ -177,6 +178,7 @@ function renderLeft() {
     areas.hidden = b.dataset.tab !== 'areas'; discs.hidden = b.dataset.tab !== 'discs';
   });
   $('#ghost').onchange = (e) => { S.ghost = e.target.checked; send({ t: 'ghost', on: S.ghost }); };
+  $('#site').onchange = (e) => { S.site = e.target.checked; send({ t: 'site', on: S.site }); };
 }
 function eye(on) {
   return on ? '<svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>'
