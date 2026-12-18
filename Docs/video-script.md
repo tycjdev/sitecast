@@ -1,6 +1,6 @@
 ﻿# Video script: "I Built a 4D Construction App with Unreal Engine (Full Build, Free Code)"
 
-Status: **v4 approved and voiced (Dec 18, 2026), 14.8 min of narration.** Not rendered, not published. Voice files: D:\youtube2\sitecast\long\assets\vo.
+Status: **published Dec 18, 2026:** https://youtu.be/AdJrBc4krAI (16:43). Promo film: https://youtu.be/tX3cUmJB35Y. Short: https://youtube.com/shorts/W0brXx0MB8Q (Dec 26). Voice files: D:\youtube2\sitecast\long\assets\vo.
 Format: one TYCJ long video, about 16 minutes, in 10 parts with YouTube chapters. It opens with Astra's 41-second promo film, then uses real screen footage of Sitecast, code and diagrams. Lively female voice.
 Rules: every term is explained before it is used; one idea at a time; synthetic plant only; no company or real project named.
 Code: https://github.com/tycjdev/sitecast (said in Part 1 and Part 10, pinned comment, first line of the description).
