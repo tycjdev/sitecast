@@ -15,8 +15,8 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 const el = (html) => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstChild; };
 
 const C = {
-  complete: '#2dd4bf', active: '#f59e0b', planned: '#64748b', crit: '#ef4444', accent: '#38bdf8',
-  baseline: 'rgba(148,163,184,0.35)', grid: 'rgba(255,255,255,0.05)', text: '#e7edf5', muted: '#8d9bb0', faint: '#5b6a80',
+  complete: '#2dd4bf', active: '#f59e0b', planned: '#71717a', crit: '#ef4444', accent: '#f4f4f5',
+  baseline: 'rgba(161,161,170,0.35)', grid: 'rgba(255,255,255,0.05)', text: '#ececef', muted: '#9b9ca3', faint: '#64656c',
 };
 const DISC_COL = ['#8b80d9', '#9e9e99', '#f2c740', '#339ee6', '#ed7a33', '#4dbf8c'];
 const AREA_COL = ['#38bdf8', '#a78bfa', '#f472b6', '#f59e0b', '#22c55e', '#2dd4bf', '#fb7185', '#94a3b8', '#facc15', '#60a5fa', '#c084fc'];
@@ -395,7 +395,7 @@ function drawGantt() {
     const row = G.rows[r], y = top + r * G.rowH - S.scrollY, cy = y + G.rowH / 2;
     const selected = row.kind === 'act' && S.sel && S.sel.kind === 'activity' && S.sel.i === row.i;
     const linked = row.kind === 'act' && S.sel && S.sel.kind === 'element' && D.elements[S.sel.i].act === row.a.code;
-    if (selected || linked) { ctx.fillStyle = 'rgba(56,189,248,0.13)'; ctx.fillRect(0, y, W, G.rowH); }
+    if (selected || linked) { ctx.fillStyle = 'rgba(255,255,255,0.091)'; ctx.fillRect(0, y, W, G.rowH); }
     else if (G.hover && G.hover.r === r) { ctx.fillStyle = 'rgba(255,255,255,0.035)'; ctx.fillRect(0, y, W, G.rowH); }
     if (row.kind === 'group') {
       const g = row.g;
@@ -405,14 +405,14 @@ function drawGantt() {
       ctx.font = '12px "Segoe UI Variable Text", "Segoe UI", system-ui';
       const x1 = Math.max(G.nameW, xOf(g.CS)), x2 = xOf(g.CF + 1);
       if (x2 > G.nameW) {
-        ctx.fillStyle = 'rgba(148,163,184,0.55)';
+        ctx.fillStyle = 'rgba(161,161,170,0.55)';
         ctx.fillRect(x1, cy - 2, Math.max(2, x2 - x1), 4);
       }
       continue;
     }
     const a = row.a;
     // name column
-    ctx.fillStyle = selected ? C.text : '#c7d0dc';
+    ctx.fillStyle = selected ? C.text : '#d4d4d8';
     let name = a.name;
     while (ctx.measureText(name).width > G.nameW - 40 && name.length > 4) name = name.slice(0, -2);
     if (name !== a.name) name = name.trimEnd() + '…';
@@ -422,9 +422,9 @@ function drawGantt() {
     ctx.save(); ctx.beginPath(); ctx.rect(G.nameW, top, W - G.nameW, H - top); ctx.clip();
     if (a.mile) {
       const x = xOf(a.CS);
-      ctx.fillStyle = a.crit ? C.crit : '#e2e8f0';
+      ctx.fillStyle = a.crit ? C.crit : '#e4e4e7';
       ctx.beginPath(); ctx.moveTo(x, cy - 6); ctx.lineTo(x + 6, cy); ctx.lineTo(x, cy + 6); ctx.lineTo(x - 6, cy); ctx.closePath(); ctx.fill();
-      if (a.BS !== a.CS) { const xb = xOf(a.BS); ctx.strokeStyle = 'rgba(148,163,184,0.7)'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(xb, cy - 5); ctx.lineTo(xb + 5, cy); ctx.lineTo(xb, cy + 5); ctx.lineTo(xb - 5, cy); ctx.closePath(); ctx.stroke(); }
+      if (a.BS !== a.CS) { const xb = xOf(a.BS); ctx.strokeStyle = 'rgba(161,161,170,0.7)'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(xb, cy - 5); ctx.lineTo(xb + 5, cy); ctx.lineTo(xb, cy + 5); ctx.lineTo(xb - 5, cy); ctx.closePath(); ctx.stroke(); }
       ctx.fillStyle = C.muted; ctx.fillText(fmtShort(a.CS), x + 11, cy);
     } else {
       // baseline: thin bar below
@@ -459,7 +459,7 @@ function drawGantt() {
   const label = fmtShort(S.day);
   const lw = ctx.measureText(label).width + 14;
   ctx.fillStyle = C.accent; rr(ctx, xp - lw / 2, 3, lw, 22, 6); ctx.fill();
-  ctx.fillStyle = '#04121f'; ctx.font = '600 11.5px "Segoe UI Variable Text", "Segoe UI", system-ui'; ctx.fillText(label, xp - lw / 2 + 7, 14.5);
+  ctx.fillStyle = '#111113'; ctx.font = '600 11.5px "Segoe UI Variable Text", "Segoe UI", system-ui'; ctx.fillText(label, xp - lw / 2 + 7, 14.5);
   ctx.restore();
 }
 function hitGantt(x, y) {

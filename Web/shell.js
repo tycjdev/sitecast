@@ -26,7 +26,7 @@ const icon = {
   wand: '<svg viewBox="0 0 24 24"><path d="M15 4V2M15 10V8M11 6h2M17 6h2M4 20L14 10"/></svg>',
   x: '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',
 };
-const mark = '<span class="mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M8 22l8-13 8 13z" fill="currentColor"/><path d="M12 22l4-6.5 4 6.5z" fill="#0b1220"/></svg></span>';
+const mark = '<span class="mark" aria-hidden="true"><svg viewBox="0 0 32 32"><polygon points="7,18.5 16,23 16,28 7,23.5" fill="#ffffff"/><polygon points="16,23 25,18.5 25,23.5 16,28" fill="#d4d4d8"/><polygon points="7,13.5 16,18 16,23 7,18.5" fill="#fbbf24"/><polygon points="16,18 25,13.5 25,18.5 16,23" fill="#e89a0c"/><g fill="#ffffff" fill-opacity=".12" stroke="#ffffff" stroke-opacity=".9" stroke-width="1" stroke-linejoin="round"><polygon points="7,8.5 16,13 16,18 7,13.5"/><polygon points="16,13 25,8.5 25,13.5 16,18"/><polygon points="16,4 25,8.5 16,13 7,8.5"/></g></svg></span>';
 
 let V = null;            // viewer hooks from player.js
 let route = { name: '', id: null };

@@ -96,7 +96,7 @@ TTS notes for voicing:
 **Chapter:** 6:20 The 4D view: the delay that matters
 
 ## Part 7: How it's built (8:20 to 10:10)
-**Footage:** the architecture diagram; quick looks at compile.py, SitecastScene.cpp and shell.js on GitHub; the Unreal editor; the 5.9 before and after.
+**Footage:** the architecture diagram; quick looks at compile.py, SitecastScene.cpp and shell.js on GitHub; the Unreal editor.
 
 > Under the hood there are three parts.
 >
@@ -105,8 +105,6 @@ TTS notes for voicing:
 > Part two is **Unreal Engine**, the engine behind many big video games. It draws the plant. To stay fast, it doesn't treat three and a half thousand pieces separately. It packs them into a few big shapes per building, and stores each piece's colour in the shape itself. When you change the date, it only repaints colours. It never rebuilds the geometry.
 >
 > Part three is the **web app**: the projects page, the linking table, the Gantt chart, every button. And here's the trick that ties it together. Unreal doesn't open a game window. It renders on the graphics card and streams the picture into the web page, like a video call. That's called **Pixel Streaming**. When you click a button, the web page sends a tiny message back to Unreal: "show the critical path", "go to this date".
->
-> And yes, things broke. When I moved from Unreal 5.8 to 5.9, every view was suddenly zoomed in and the walls went dark. 5.9 started obeying a camera setting that 5.8 had been ignoring. Most of building software is finding out why.
 >
 > Everything runs on one computer, and only that computer can reach it. Nothing goes to the internet.
 
@@ -131,7 +129,6 @@ TTS notes for voicing:
 2. **"This delivery is 4 weeks late. It doesn't matter."** (45 s): Part 6, boiler float then critical path. Ends: "That's the critical path."
 3. **"What is the critical path?"** (40 s): Part 5's explanation over the red steel footage.
 4. **"From two files to a 4D model in 60 seconds"** (55 s): Part 3 and 4 fast: new project, drop IFC and XER, accept suggestions, build, play.
-5. **"Unreal 5.9 broke my app"** (35 s): Part 7's before and after, the camera setting 5.8 ignored.
 
 ## YouTube description (draft)
 
