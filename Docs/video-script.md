@@ -1,6 +1,6 @@
 ﻿# Video script: "I Built a 4D Construction App with Unreal Engine (Full Build, Free Code)"
 
-Status: **draft v4 for owner review.** Not voiced, not rendered, not published.
+Status: **v4 approved and voiced (Dec 18, 2026), 14.8 min of narration.** Not rendered, not published. Voice files: D:\youtube2\sitecast\long\assets\vo.
 Format: one TYCJ long video, about 16 minutes, in 10 parts with YouTube chapters. It opens with Astra's 41-second promo film, then uses real screen footage of Sitecast, code and diagrams. Lively female voice.
 Rules: every term is explained before it is used; one idea at a time; synthetic plant only; no company or real project named.
 Code: https://github.com/tycjdev/sitecast (said in Part 1 and Part 10, pinned comment, first line of the description).
@@ -47,7 +47,7 @@ Diagrams (Cloud X Berry style, no characters): D1 the two worlds, D2 the critica
 >
 > **Critical path.** Every task has links: this one can't start until that one finishes. Follow every chain of links from the start of the project to the end. The longest chain is the critical path. If anything on it slips by a day, the whole project finishes a day later.
 >
-> **Float.** Every task that's *not* on the critical path has spare days: it can slip that much without moving the finish date. Lots of float means relaxed. Zero float means critical.
+> **Float.** Every task that's *not* on the critical path has spare days: it can slip that much without moving the completion date. Lots of float means relaxed. Zero float means critical.
 >
 > **Baseline.** The original approved plan. You keep it frozen, so you can compare reality against it.
 >
@@ -66,7 +66,7 @@ Diagrams (Cloud X Berry style, no characters): D1 the two worlds, D2 the critica
 - `Data/generate.py` in the editor, scrolling past `frame()`, `cladding()` and `schedule()`;
 - the XER file in a text editor, highlighting the `%T TASK` and `%T TASKPRED` lines.
 
-> On a real project, the model comes from engineering design software. Architects might use Revit or Archicad. Steel detailers use Tekla Structures. Plant engineers use tools like AVEVA E3D or AutoCAD Plant 3D. Every one of them can export the model as an **IFC** file.
+> On a real project, the model comes from engineering design software. Architects might use Revit or Archicad. Steel detailers use Tekla Structures. Plant engineers use tools like AVEVA E3D or AutoCAD Plant 3D, and more. Every one of them can export the model in **IFC** format.
 >
 > IFC is the open, international file format for building models. That's why Sitecast reads IFC: it doesn't care which program drew the model. The steel from one team, the piping from another, the buildings from a third. Export each one to IFC, and Sitecast reads them all.
 >
@@ -114,7 +114,7 @@ Diagrams (Cloud X Berry style, no characters): D1 the two worlds, D2 the critica
 >
 > Now the interesting part. The schedule says this plant will finish fourteen days late. Everyone's worried about the boiler: its parts are arriving four weeks late. Click it. The boiler work still has 93 working days of float. It's late, but it's not the problem.
 >
-> Switch to critical path. The red steel is the problem. One steel crew builds the gas-cleaning structure, then the turbine hall, then the condenser, then the pipe rack. It started late, and every day it loses moves the finish date. That's the fourteen days. In seconds, not in an afternoon of reading Gantt charts.
+> Switch to critical path. The red steel is the problem. One steel crew builds the gas-cleaning structure, then the turbine hall, then the condenser, then the pipe rack. It started late, and every day it loses moves the completion date. That's the fourteen days. In seconds, not in an afternoon of reading Gantt charts.
 >
 > Variance mode compares every task with the baseline: red finishes late, green finishes early. Discipline mode colours by trade: civil, steel, mechanical, piping, electrical.
 >
@@ -184,7 +184,7 @@ Diagrams (Cloud X Berry style, no characters): D1 the two worlds, D2 the critica
 
 > To be honest about the limits. The plant is made up and simple. It's one computer, one viewer, with no logins. Progress comes from the schedule, not from site photos or drones. Linking works per group, so you can't split half a floor between two tasks yet. And the site around the plant is stylised, not photo-real.
 >
-> Next on the list: running the 3D on a cloud graphics card behind a login, so a whole team can open it from anywhere. And "what if": drag a task and see the new finish date straight away.
+> Next on the list: running the 3D on a cloud graphics card behind a login, so a whole team can open it from anywhere. And "what if": drag a task and see the new completion date straight away.
 >
 > The full code is free on GitHub: the Python, the Unreal project and the web app, with one setup script that builds everything. Link in the description.
 >
