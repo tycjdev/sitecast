@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sitecast 4D</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230ea5e9'/%3E%3Cpath d='M9 21l7-11 7 11z' fill='white'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="app.css">
+<script defer src="bundle.js"></script>
+</head>
+<body>
+<div id="stage"><div id="view"></div><div id="nostream" hidden><div class="ns-card"><div class="ns-mark"></div><b>3D view offline</b><span>The schedule, health checks and revisions still work. Start the Unreal app to see the model.</span></div></div></div>
+
+<header id="top" class="glass">
+  <div class="brand"><button id="projBack" class="icon-btn" title="All projects"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button><span class="mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M8 22l8-13 8 13z" fill="currentColor"/><path d="M12 22l4-6.5 4 6.5z" fill="#0b1220"/></svg></span>
+    <div><b>Sitecast</b><small id="proj">Loading project…</small></div></div>
+  <nav id="modes" class="seg" aria-label="View mode">
+    <button data-mode="status" class="on" title="Progress at the selected date (1)">Progress</button>
+    <button data-mode="critical" title="Critical path (2)">Critical path</button>
+    <button data-mode="variance" title="Finish vs baseline (3)">Variance</button>
+    <button data-mode="discipline" title="Colour by discipline (4)">Discipline</button>
+    <button data-mode="revision" title="Revision A → B changes (5)">Revisions</button>
+  </nav>
+  <div class="right">
+    <button id="searchBtn" class="ghost-btn" title="Search (Ctrl K)"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>Search</span><kbd>Ctrl K</kbd></button>
+    <button id="healthBtn" class="pill" title="Schedule health checks"><i class="dot"></i><span id="healthScore">Health</span></button>
+    <span id="fps" class="stat" title="Stream frame rate">— fps</span>
+    <button id="setupBtn" class="ghost-btn" title="Files, linking and build">Project setup</button>
+    <button id="helpBtn" class="icon-btn" title="Shortcuts (?)">?</button>
+  </div>
+</header>
+
+<aside id="left" class="glass panel">
+  <div class="tabs"><button data-tab="areas" class="on">Areas</button><button data-tab="discs">Disciplines</button></div>
+  <div id="areas" class="list"></div>
+  <div id="discs" class="list" hidden></div>
+  <div id="legend"></div>
+  <div class="toggles">
+    <label class="switch"><input id="ghost" type="checkbox" checked><span></span>Show future work as ghost</label>
+  </div>
+</aside>
+
+<aside id="right" class="glass panel"><div id="inspector"></div></aside>
+
+<section id="bottom" class="glass">
+  <div class="tl-bar">
+    <div class="tl-left">
+      <button id="play" class="play" title="Play (Space)"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+      <div class="date"><b id="dateBig">—</b><small id="dateSub"></small></div>
+      <div class="seg small" id="speed"><button data-s="1">1×</button><button data-s="7" class="on">Week</button><button data-s="30">Month</button></div>
+      <button id="toData" class="ghost-btn small" title="Back to the data date (D)">Data date</button>
+    </div>
+    <div class="tl-right">
+      <div class="kpi"><small>Installed</small><b id="kInstalled">—</b></div>
+      <div class="kpi"><small>Forecast finish</small><b id="kFinish">—</b></div>
+      <div class="kpi"><small>vs baseline</small><b id="kSlip">—</b></div>
+      <div class="seg small" id="zoom"><button data-z="month">Months</button><button data-z="quarter" class="on">Quarters</button><button data-z="all">All</button></div>
+    </div>
+  </div>
+  <div id="gantt"><canvas id="gc"></canvas><div id="tip" hidden></div></div>
+</section>
+
+<div id="sheet" class="glass" hidden></div>
+<div id="search" hidden><div class="search-box glass"><input id="q" placeholder="Search elements and activities…  e.g. boiler, BH-C-0012, steel tier 3" autocomplete="off"><div id="results"></div></div></div>
+<div id="help" hidden><div class="glass help-card">
+  <h3>Getting around</h3>
+  <dl>
+    <dt>Drag</dt><dd>Orbit</dd><dt>Right drag or Shift drag</dt><dd>Pan</dd><dt>Wheel</dt><dd>Zoom</dd>
+    <dt>Click</dt><dd>Select an element</dd><dt>Double-click</dt><dd>Fly to it</dd>
+    <dt>Space</dt><dd>Play or pause</dd><dt>← →</dt><dd>One day (Shift: one week)</dd>
+    <dt>1 – 5</dt><dd>View modes</dd><dt>H</dt><dd>Home view</dd><dt>D</dt><dd>Data date</dd><dt>Ctrl K</dt><dd>Search</dd><dt>Esc</dt><dd>Clear selection</dd>
+  </dl>
+  <p>Click a bar in the Gantt to show its elements. Drag on the date ruler to scrub.</p>
+</div></div>
+<div id="loading3d" hidden><div class="spin"></div><span>Loading the 3D model…</span></div>
+<div id="page"></div>
+<div id="toasts" aria-live="polite"></div>
+<div id="boot"><div class="boot-card"><div class="mark big"><svg viewBox="0 0 32 32"><path d="M8 22l8-13 8 13z" fill="currentColor"/><path d="M12 22l4-6.5 4 6.5z" fill="#0b1220"/></svg></div><b>Sitecast 4D</b><span id="bootMsg">Starting…</span><div class="bar"><i></i></div></div></div>
+</body>
+</html>

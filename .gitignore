@@ -1,0 +1,23 @@
+# build output
+Release/
+Game/Binaries/
+Game/Intermediate/
+Game/Saved/
+Game/DerivedDataCache/
+Game/.vs/
+*.sln
+# generated data (Setup.ps1 recreates it)
+Data/out/
+Data/.venv/
+Data/__pycache__/
+Game/Content/SitecastData/
+Game/Content/Developers/
+Game/Content/Collections/
+Web/www/bundle.js
+# Epic's Pixel Streaming infrastructure (fetched by Setup.ps1)
+Web/ps-infra
+node_modules/
+# local projects, logs and the app window's browser profile
+Projects/
+Saved/
+*.log
