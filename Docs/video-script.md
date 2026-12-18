@@ -62,11 +62,13 @@ Diagrams (Cloud X Berry style, no characters): D1 the two worlds, D2 the critica
 ## Part 4: Where the data comes from (3:50 to 5:30)
 **Footage:**
 - the IFC file in a text editor (scroll the readable lines);
-- the model opened in Blender with the Bonsai add-on (only if the owner approves installing it; otherwise skip this shot);
+- a title card listing the engineering design programs that export IFC (names only, no logos);
 - `Data/generate.py` in the editor, scrolling past `frame()`, `cladding()` and `schedule()`;
 - the XER file in a text editor, highlighting the `%T TASK` and `%T TASKPRED` lines.
 
-> On a real project, the model comes from design software, and it's exported as an **IFC** file. IFC is the open, international file format for building models. Almost every design program can export it, so if an app reads IFC, it can read models from anywhere.
+> On a real project, the model comes from engineering design software. Architects might use Revit or Archicad. Steel detailers use Tekla Structures. Plant engineers use tools like AVEVA E3D or AutoCAD Plant 3D. Every one of them can export the model as an **IFC** file.
+>
+> IFC is the open, international file format for building models. That's why Sitecast reads IFC: it doesn't care which program drew the model. The steel from one team, the piping from another, the buildings from a third. Export each one to IFC, and Sitecast reads them all.
 >
 > Here's what an IFC file looks like inside. It's plain text: every line is one thing, like a project, a building, a floor, a beam, and they point to each other by number.
 >
@@ -209,5 +211,4 @@ Diagrams (Cloud X Berry style, no characters): D1 the two worlds, D2 the critica
 
 ## Owner decisions before voicing
 - Title. Suggested: "I Built a 4D Construction App with Unreal Engine (Full Build, Free Code)". Thumbnail text: "THIS PLANT IS 14 DAYS LATE".
-- The Blender shot in Part 4 needs the free Bonsai add-on installed in Blender. Approve it, or that shot is skipped.
 - Part 9 says "I built it". It was built with an AI coding assistant, as Regulars was. Say so in Part 9 (one line, e.g. "I built it with an AI coding assistant, milestone by milestone"), or leave it out?
