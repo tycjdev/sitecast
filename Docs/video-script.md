@@ -19,8 +19,6 @@ Diagrams (Cloud X Berry style, no characters): D1 the two worlds, D2 the critica
 
 > That looked like a product launch. It isn't. Sitecast isn't for sale, and there's no company behind it. It's an open-source project I built on one computer.
 >
-> And I'm not a software developer. I built it with an AI coding assistant. I decided what it should do, how it should work and what it should look like, and I checked every result. The AI wrote the code.
->
 > In this video I'll explain all of it: the problem it solves, how you use it step by step, and exactly how it's built, from the file formats to the game engine. The full code is free on GitHub. Link in the description.
 
 **Chapter:** 0:00 Sitecast in 40 seconds
@@ -171,7 +169,7 @@ Diagrams (Cloud X Berry style, no characters): D1 the two worlds, D2 the critica
 ## Part 9: How I built it (14:00 to 15:10)
 **Footage:** the GitHub commit history; PLAN.md milestones; before and after of the graphite UI; the projects page.
 
-> As I said at the start, I'm not a software developer. I built Sitecast with an AI coding assistant, and my job was the parts a project manager does. I set the requirements: what problem it solves, who uses it, and what "done" looks like for each step. I made the design decisions: Unreal for the 3D, the browser for everything else, and Primavera and IFC files because that's what real projects use. I reviewed every screen. And I made the AI prove every result.
+> First, something important: I'm not a software developer. I built Sitecast with an AI coding assistant, and my job was the parts a project manager does. I set the requirements: what problem it solves, who uses it, and what "done" looks like for each step. I made the design decisions: Unreal for the 3D, the browser for everything else, and Primavera and IFC files because that's what real projects use. I reviewed every screen. And I made the AI prove every result.
 >
 > We worked in milestones. First the data: the plant generator and the schedule, checked with independent tools, because everything else depends on them. Then the 3D viewer. Then the browser interface. Then packaging, testing, and finally the linking step and the project workflow that turned a demo into a real app.
 >
