@@ -8,7 +8,7 @@ Everything here runs on one Windows PC, bound to `127.0.0.1`. All data is **synt
 
 **How it was made:** I'm not a software developer. Sitecast was built with an AI coding assistant. I set the requirements and the design, reviewed every screen and checked every result against independent sources (Primavera's float, an unlinked model, a second model revision); the AI wrote the code.
 
-**Watch:** [the full build video (16 min)](https://youtu.be/AdJrBc4krAI) · [the 41-second film](https://youtu.be/tX3cUmJB35Y) · [project page on tycj.dev](https://tycj.dev/projects/sitecast/)
+**Watch:** [the full build video (16 min)](https://youtu.be/AdJrBc4krAI) · [the 41-second film](https://youtu.be/tX3cUmJB35Y) · [the write-up on tycj.dev](https://tycj.dev/blog/sitecast-4d-construction-app/)
 
 [![Watch the full build on YouTube](https://img.youtube.com/vi/AdJrBc4krAI/maxresdefault.jpg)](https://youtu.be/AdJrBc4krAI)
 
