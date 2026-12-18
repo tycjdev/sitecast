@@ -190,7 +190,7 @@ function toggle(set, key, row) {
 }
 function renderLegend() {
   const L = {
-    status: [['#c9ccd1', 'Built by this date'], [C.active, 'In progress'], ['rgba(200,215,235,0.35)', 'Future work (ghost)']],
+    status: [['#c9ccd1', 'Built by this date'], [C.active, 'In progress'], ['rgba(205,207,212,0.35)', 'Future work (ghost)']],
     critical: [[C.crit, 'Critical path (zero float)'], ['#b9bec6', 'Has float']],
     variance: [[C.crit, 'Finishing > 5 days late vs baseline'], ['#22c55e', 'Finishing > 5 days early'], ['#c4c9d0', 'Within 5 days']],
     discipline: D.summary.discs.map((d, i) => [DISC_COL[i % DISC_COL.length], d.name]),

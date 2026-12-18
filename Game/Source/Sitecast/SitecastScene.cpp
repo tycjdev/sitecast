@@ -40,10 +40,10 @@ static constexpr bool bFlipWinding = false;  // checked on 5.9: the authored win
 
 // ------------------------------------------------------------------ helpers
 static const FLinearColor Amber(0.97f, 0.55f, 0.06f);
-static const FLinearColor Cyan(0.05f, 0.78f, 0.95f);
+static const FLinearColor Cyan(0.62f, 0.42f, 0.98f);  // selection: violet, distinct from status amber/red/green
 static const FLinearColor Red(0.86f, 0.16f, 0.16f);
 static const FLinearColor Green(0.16f, 0.68f, 0.38f);
-static const FLinearColor GhostTint(0.33f, 0.56f, 0.92f);
+static const FLinearColor GhostTint(0.72f, 0.73f, 0.76f);  // planned work: neutral ghost
 
 static FColor ToVertex(const FLinearColor& Srgb, float Alpha)
 {
@@ -180,6 +180,10 @@ bool ASitecastScene::Load(const FString& Dir)
         E.Act = (int32)O->GetNumberField(TEXT("a"));
         const TArray<TSharedPtr<FJsonValue>>& C = O->GetArrayField(TEXT("c"));
         E.Base = FLinearColor(C[0]->AsNumber(), C[1]->AsNumber(), C[2]->AsNumber());
+        {   // calm the model colours: 70% toward their own grey, so steel-blue reads as steel and accents stay muted
+            const float L = 0.30f * E.Base.R + 0.59f * E.Base.G + 0.11f * E.Base.B;
+            E.Base = Mix(E.Base, FLinearColor(L, L, L), 0.7f);
+        }
         E.Rev = (uint8)O->GetNumberField(TEXT("r"));
         E.Disc = (uint8)O->GetNumberField(TEXT("d"));
         E.Area = (uint8)O->GetNumberField(TEXT("ar"));
@@ -299,6 +303,7 @@ void ASitecastScene::BuildEnvironment()
     SL->bRealTimeCapture = true;
     SL->SourceType = SLS_CapturedScene;
     SL->Intensity = 2.2f;  // 5.9 lights shaded faces darker than 5.8 did
+    SL->SetLightColor(FLinearColor(1.0f, 0.84f, 0.66f));  // cancels the blue sky capture so grey materials stay grey
     SL->SetupAttachment(GetRootComponent());
     SL->RegisterComponent();
     AddInstanceComponent(SL);
@@ -306,6 +311,7 @@ void ASitecastScene::BuildEnvironment()
     UExponentialHeightFogComponent* F = NewObject<UExponentialHeightFogComponent>(this, TEXT("Fog"));
     F->FogDensity = 0.0012f;
     F->FogHeightFalloff = 0.2f;
+    F->FogInscatteringLuminance = FLinearColor(0.70f, 0.71f, 0.73f);  // default is blue; neutral keeps grey steel grey
     F->StartDistance = 40000;
     F->SetupAttachment(GetRootComponent());
     F->RegisterComponent();
@@ -490,7 +496,7 @@ FColor ASitecastScene::ColourFor(const FScElement& E) const
         case 1: return ToVertex(Green, 1);
         case 2: return ToVertex(Red, 1);
         case 3: return ToVertex(Amber, 1);
-        default: return ToVertex(Mix(E.Base, FLinearColor(0.55f, 0.62f, 0.72f), 0.6f), 0.38f);
+        default: return ToVertex(Mix(E.Base, FLinearColor(0.66f, 0.67f, 0.69f), 0.6f), 0.38f);
         }
     }
     if (E.Rev == 1) return FColor(0, 0, 0, 0);  // added in the next revision: not part of the current model
