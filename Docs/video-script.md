@@ -17,7 +17,9 @@ Diagrams (Cloud X Berry style, no characters): D1 the two worlds, D2 the critica
 **Footage, 0:00 to 0:41:** Astra's promo film, used as is: `D:\youtube2\sitecast\promo\premiere\Sitecast-Film.mp4` (its own narration and music).
 **Footage, 0:41 to 1:00:** music out; the plain app window on the projects page, then the 3D view with site surroundings on.
 
-> That looked like a product launch. It isn't. Sitecast isn't for sale, and there's no company behind it. I built it from scratch, on one computer, as an open-source project.
+> That looked like a product launch. It isn't. Sitecast isn't for sale, and there's no company behind it. It's an open-source project I built on one computer.
+>
+> And I'm not a software developer. I built it with an AI coding assistant. I decided what it should do, how it should work and what it should look like, and I checked every result. The AI wrote the code.
 >
 > In this video I'll explain all of it: the problem it solves, how you use it step by step, and exactly how it's built, from the file formats to the game engine. The full code is free on GitHub. Link in the description.
 
@@ -74,7 +76,7 @@ Diagrams (Cloud X Berry style, no characters): D1 the two worlds, D2 the critica
 >
 > The schedule comes from **Primavera P6**, the planning software most large projects use. It exports an **XER** file. That's plain text too: a set of tables. The task table, with every task's dates and durations. The links table, which says which task must finish before which. The calendar, which says the site works six days a week. And the work breakdown, which groups tasks into areas.
 >
-> For this video, I couldn't use a real project, so I wrote a program that designs one. It's a made-up waste-to-energy plant: a power station that burns city rubbish to make electricity. It has a reception hall for the rubbish trucks, a giant waste pit, the boiler house, the gas-cleaning plant, an eighty-metre chimney, the turbine hall and a huge air-cooled condenser. Three and a half thousand pieces, about forty-six thousand tonnes of steel and concrete.
+> For this video, I couldn't use a real project, so I had a program written that designs one. It's a made-up waste-to-energy plant: a power station that burns city rubbish to make electricity. It has a reception hall for the rubbish trucks, a giant waste pit, the boiler house, the gas-cleaning plant, an eighty-metre chimney, the turbine hall and a huge air-cooled condenser. Three and a half thousand pieces, about forty-six thousand tonnes of steel and concrete.
 >
 > The same program writes the schedule: 130 tasks and 185 links. And it writes what happened on site: some tasks finished, some running late, a late boiler delivery, a slow steel crew. It also writes a second version of the model, with design changes.
 >
@@ -131,9 +133,9 @@ Diagrams (Cloud X Berry style, no characters): D1 the two worlds, D2 the critica
 
 > Now, how it's built. There are four parts, and each one has one job.
 >
-> **Part one: the data pipeline, in Python.** Python is a popular programming language, great for working with data. It reads the IFC model with a free library called **IfcOpenShell**, and the Primavera file with another called **xerparser**. It does the grouping and the suggestions, cuts every piece of the model into triangles, which is the shape graphics cards draw, and packs them into one compact file. It also recalculates the schedule itself: its own critical path calculation, forward and backward through every link, with the six-day calendar, lags, and every link type Primavera uses. My calculation matches Primavera's float on all 130 tasks, so I know the maths is right. Then it runs the health checks and compares the model revisions.
+> **Part one: the data pipeline, in Python.** Python is a popular programming language, great for working with data. It reads the IFC model with a free library called **IfcOpenShell**, and the Primavera file with another called **xerparser**. It does the grouping and the suggestions, cuts every piece of the model into triangles, which is the shape graphics cards draw, and packs them into one compact file. It also recalculates the schedule itself: its own critical path calculation, forward and backward through every link, with the six-day calendar, lags, and every link type Primavera uses. Sitecast's calculation matches Primavera's float on all 130 tasks, so I know the maths is right. Then it runs the health checks and compares the model revisions.
 >
-> **Part two: the 3D engine, Unreal Engine 5.9, in C++.** Unreal is the engine behind many big video games, and C++ is the fast programming language it's written in. My C++ code loads the packed model, colours every piece by date and mode, runs the camera, and works out which piece you clicked.
+> **Part two: the 3D engine, Unreal Engine 5.9, in C++.** Unreal is the engine behind many big video games, and C++ is the fast programming language it's written in. The C++ code loads the packed model, colours every piece by date and mode, runs the camera, and works out which piece you clicked.
 >
 > **Part three: the web app.** Plain JavaScript, the language of web pages. The projects page, the file uploads, the linking table, the Gantt chart, drawn on a canvas so thousands of bars stay smooth, the side panels and every button.
 >
@@ -169,7 +171,9 @@ Diagrams (Cloud X Berry style, no characters): D1 the two worlds, D2 the critica
 ## Part 9: How I built it (14:00 to 15:10)
 **Footage:** the GitHub commit history; PLAN.md milestones; before and after of the graphite UI; the projects page.
 
-> I built it in milestones. First the data: the plant generator and the schedule, checked with independent tools, because everything else depends on them. Then the 3D viewer. Then the browser interface. Then packaging, testing, and finally the linking step and the project workflow that turned a demo into a real app.
+> As I said at the start, I'm not a software developer. I built Sitecast with an AI coding assistant, and my job was the parts a project manager does. I set the requirements: what problem it solves, who uses it, and what "done" looks like for each step. I made the design decisions: Unreal for the 3D, the browser for everything else, and Primavera and IFC files because that's what real projects use. I reviewed every screen. And I made the AI prove every result.
+>
+> We worked in milestones. First the data: the plant generator and the schedule, checked with independent tools, because everything else depends on them. Then the 3D viewer. Then the browser interface. Then packaging, testing, and finally the linking step and the project workflow that turned a demo into a real app.
 >
 > The rule I kept: every number on screen has to be checked against something independent. Primavera's float for the critical path. A model with no links for the 96 percent. A second model version for the comparisons.
 >
@@ -211,4 +215,3 @@ Diagrams (Cloud X Berry style, no characters): D1 the two worlds, D2 the critica
 
 ## Owner decisions before voicing
 - Title. Suggested: "I Built a 4D Construction App with Unreal Engine (Full Build, Free Code)". Thumbnail text: "THIS PLANT IS 14 DAYS LATE".
-- Part 9 says "I built it". It was built with an AI coding assistant, as Regulars was. Say so in Part 9 (one line, e.g. "I built it with an AI coding assistant, milestone by milestone"), or leave it out?
